@@ -26,7 +26,7 @@ Python 3.6.4
 [...]$ which python
 /usr/bin/python
 ```
-Currently the module only supports Python 2. After activating virtual environment, we can also use commands to start Jupyter notebook on this remote server and use it on your local computer. There is another small tutorial about how to use Jupyter notebook on a remote server. And there is also an ipython snippets file _/home/aardvark/code/typetokenQLVL/snippets.ipynb_ in typetoken folder.
+Currently the module only supports Python 2. After activating virtual environment, we can also use commands to start Jupyter notebook on this remote server and use it on your local computer. There is another small tutorial about how to use Jupyter notebook on a remote server. And there is also an ipython snippets file _/home/aardvark/code/typetokenQLVL/snippets.ipynb_ in typetoken folder. To run your own code, you can create a new ipython file or copy a snippets.ipynb file in your own folder, use Python console to code line by line, or create a new python file or copy a snippets.py file. All the codes presented below could be executed the same on Jupyter notebook as on Python.
 #### 1.2 Parameter Settings
 Use the _python_ of virtual environment to go to python interactive console. The following code add your _typetokenQLVL_ package to system paths. The path is the father directory of the real _typetoken_ package. Then we can import modules of _typetoken_ package.
 ```python
