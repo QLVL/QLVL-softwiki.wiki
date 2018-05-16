@@ -138,14 +138,14 @@ A hashable object is one that can be used as a key in a Python dictionary. This 
 ### WCMatrix - Encapsulated Word-Context Matrix Class
 #### Overview
 `class WCMatrix(corpus_name, settings, matrix=None, wordDict=None, contextDict=None, fmt='NAN')`  
-Class for word-context matrix, the real matrix data is saved as scipy sparse matrix.  
+Class for word-context matrix, inherited from SparseMatrix. The real matrix data is saved as scipy sparse matrix.  
 > Parameters:
 > * **wordDict** (_input word CollocDict object_) - CollocDict object for row. The passed wordDict should be an object of CollocDict. So before creating an object of WCMatrix, create the proper row CollocDict object for it. Mostly one should be created by loading the CollocDict object from a file (referring to CollocDict.load() method).
 > * **contextDict** (_input context CollocDict object_) - CollocDict object for column. Similar to contextDict.
 > * **fmt** - format of matrix. The value could be 'freq', 'pmi' (or other association measures later). The default is 'NAN'.
 #### Examples
-`__save__(filename=None)`  
-This method saves matrix to file in json format. If the filename parameter is provided, The matrix will be saved in this filename. Otherwise, a default filename will be generated. The default filename has such form: "/path/to/output/{_corpus name_}.wcmx.{_matrix format_}.json".  
+`save(filename=None)`  
+This method saves matrix to file in json format. If the filename parameter is provided, the matrix will be saved in this filename. Otherwise, a default filename will be generated. The default filename has such form: "/path/to/output/{_corpus name_}.wcmx.{_matrix format_}.json".  
 ```python
 >>> freqMTX.save()
 Saving matrix to file:
@@ -155,10 +155,39 @@ Saving matrix to file:
 Saving matrix to file:
 /another/path/BrownNouns-else.wcmx.freq.json
 ```
-`__load__(filename, encoding='utf-8', fmt='NAN')`  
+`load(filename, encoding='utf-8', fmt='NAN')`  
 This method loads matrix from file in json format. Except for the filename, please provide the encoding format of the json file, and the _fmt_ of the matrix.  
 ```python
 >>> from typetoken.Matrix import WCMatrix
 >>> filename = "/path/to/output/BrownNouns.wcmx.freq.json"
 >>> freqMTX = WCMatrix.load(filename, fmt='freq')
+```
+### WWMatrix - Encapsulated Word-Word Matrix Class
+#### Overview
+`class WWMatrix(corpus_name, settings, matrix=None, wordDict=None, fmt='NAN')`  
+Class for word-word matrix, inherited from SquareMatrix. The real matrix data is saved as numpy.ndarray.  
+> Parameters:
+> * **wordDict** (_input word CollocDict object_) - CollocDict object for row. The passed wordDict should be an object of CollocDict. So before creating an object of WCMatrix, create the proper row CollocDict object for it. Mostly one should be created by loading the CollocDict object from a file (referring to CollocDict.load() method).
+> * **fmt** - format of matrix. The value could be 'freq', 'pmi' (or other association measures later). The default is 'NAN'.
+#### Examples
+`save(filename=None)`  
+This method saves matrix to two files. One for the meta data of the matrix and one for the real matrix data (numpy.ndarray). If the filename parameter is provided, meta filename and numpy filename will be generated based on this filename. So the user provided filename should not have file extension. Otherwise, two default filenames will be generated. The default filenames has such form: "/path/to/output/{_corpus name_}.wwmx.{_matrix format_}.{meta or npy}".  
+```python
+>>> cosMTX.save()
+Saving matrix to file:
+/path/to/output/BrownNouns.wwmx.cos.meta
+/path/to/output/BrownNouns.wwmx.cos.npy
+>>> filename = "/another/path/BrownNouns-else.wwmx.cos"
+>>> cosMTX.save(filename=filename)
+Saving matrix to file:
+/another/path/BrownNouns-else.wwmx.cos.meta
+/another/path/BrownNouns-else.wwmx.cos.npy
+```
+`load(filename, encoding='utf-8', fmt='NAN')`  
+This method loads matrix from two matrix files (.meta and .npy). Except for the filename, please provide the encoding format of the meta file, and the _fmt_ of the matrix.  
+```python
+>>> from typetoken.Matrix import WWMatrix
+>>> meta_fname = "/path/to/output/BrownNouns.wwmx.cos.meta"
+>>> npy_fname = "/path/to/output/BrownNouns.wwmx.cos.npy"
+>>> cosMTX = WWMatrix.load(meta_fname, npy_fname, fmt='cos')
 ```
