@@ -89,7 +89,7 @@ The objects of this class could be used for making collocation frequency matrix.
 
 ### Matrix - Encapsulation Matrix Class
 #### Overview
-`class Matrix(corpusName, settings, matrix=None, rowDict=None, colDict=None, fmt=None)`
+`class Matrix(corpusName, settings, matrix=None, rowDict=None, colDict=None, fmt=None)`  
 Class for scipy sparse matrix or numpy matrix.    
 > Parameters:
 > * **rowDict** (_input row str to id dict_) - dict for row str to id. The rowDict can be CollocDict, Python dict or filename of dict. If the passed rowDict is CollocDict or Python dict, rowDict will be directly generated based on this dict. If the passed freqDict is str, FrequencyDict will use this str as the filename of a frequency dict, based on which will the rowDict be generated.
@@ -135,3 +135,30 @@ Build a sparse matrix with Python dict.
 ```
 #### Notes
 A hashable object is one that can be used as a key in a Python dictionary. This includes strings, numbers, tuples of strings and numbers, etc.
+### WCMatrix - Encapsulated Word-Context Matrix Class
+#### Overview
+`class WCMatrix(corpus_name, settings, matrix=None, wordDict=None, contextDict=None, fmt='NAN')`  
+Class for word-context matrix, the real matrix data is saved as scipy sparse matrix.  
+> Parameters:
+> * **wordDict** (_input word CollocDict object_) - CollocDict object for row. The passed wordDict should be an object of CollocDict. So before creating an object of WCMatrix, create the proper row CollocDict object for it. Mostly one should be created by loading the CollocDict object from a file (referring to CollocDict.load() method).
+> * **contextDict** (_input context CollocDict object_) - CollocDict object for column. Similar to contextDict.
+> * **fmt** - format of matrix. The value could be 'freq', 'pmi' (or other association measures later). The default is 'NAN'.
+#### Examples
+`__save__(filename=None)`  
+This method saves matrix to file in json format. If the filename parameter is provided, The matrix will be saved in this filename. Otherwise, a default filename will be generated. The default filename has such form: "/path/to/output/{_corpus name_}.wcmx.{_matrix format_}.json".  
+```python
+>>> freqMTX.save()
+Saving matrix to file:
+/path/to/output/BrownNouns.wcmx.freq.json
+>>> filename = "/another/path/BrownNouns-else.wcmx.freq.json"
+>>> freqMTX.save(filename=filename)
+Saving matrix to file:
+/another/path/BrownNouns-else.wcmx.freq.json
+```
+`__load__(filename, encoding='utf-8', fmt='NAN')`  
+This method loads matrix from file in json format. Except for the filename, please provide the encoding format of the json file, and the _fmt_ of the matrix.  
+```python
+>>> from typetoken.Matrix import WCMatrix
+>>> filename = "/path/to/output/BrownNouns.wcmx.freq.json"
+>>> freqMTX = WCMatrix.load(filename, fmt='freq')
+```
