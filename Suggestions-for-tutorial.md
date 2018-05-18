@@ -11,7 +11,23 @@ If your matrices are too large, the computing time might be too long, but the lo
 
 3. In section 1.5., after importing ColFreqManager, we need `from typetoken.Dict import CollocDict`.
 
-4. We should add specific instructions for reloading files that we can save (see corresponding issue).
+4. We should add specific instructions for reloading files that we can save. From the corresponding issue:
+There are classes for different formats of matrices. WCMatrix is for collocate frequency matrix and pmi matrix. WWMatrix is for row-wise cos similarity matrix and similarity rank matrix. CCMatrix is for column-wise cos similarity matrix and similarity rank matrix. And for the token level there are also TCMatrix, TVMatrix.
+To load these matrices, use following codes.
+```
+>>> filename = "/path/to/output/xxx.wcmx.freq.json"
+>>> freqMTX = WCMatrix.load(filename, fmt='freq')
+>>> filename = "/path/to/output/xxx.wcmx.pmi.json"
+>>> pmiMTX = WCMatrix.load(filename, fmt='pmi')
+>>> meta_fname = "/path/to/output/xxx.wwmx.cos.meta"
+>>> npy_fname = "/path/to/output/xxx.wwmx.cos.npy"
+>>> cosMTX = WWMatrix.load(meta_fname, npy_fname, fmt='cos')
+```
+Please remember to specify the fmt when loading matrices. This fmt (actually format in Matrix class) attribute is necessary when you save matrices by default name. (ALTHOUGH when I tried it with TVMatrix, it rejected the fmt argument)
+Before using WCMatrix, WWMatrix, CCMatrix to load matrices, remember to import them:
+```
+>>> from typetoken.Matrix import WCMatrix
+```
 
 5. In section 2.1. we reuse good old itemDict (renamed freqDict in section 1.4). It would be useful to remind the user to load it, because it's likely to have been done much earlier. It's used to get the frequency of the types for the token vectors, so it doesn't need to be the original itemDict, as long as it includes that type.
 
