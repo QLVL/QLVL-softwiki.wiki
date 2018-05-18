@@ -23,7 +23,7 @@ To load these matrices, use following codes.
 >>> npy_fname = "/path/to/output/xxx.wwmx.cos.npy"
 >>> cosMTX = WWMatrix.load(meta_fname, npy_fname, fmt='cos')
 ```
-Please remember to specify the fmt when loading matrices. This fmt (actually format in Matrix class) attribute is necessary when you save matrices by default name. (ALTHOUGH when I tried it with TVMatrix, it rejected the fmt argument)
+Please remember to specify the fmt when loading matrices. This fmt (actually format in Matrix class) attribute is necessary when you save matrices by default name. (ALTHOUGH when I tried it with TCMatrix, it rejected the fmt argument)
 Before using WCMatrix, WWMatrix, CCMatrix to load matrices, remember to import them:
 ```
 >>> from typetoken.Matrix import WCMatrix
