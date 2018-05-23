@@ -43,3 +43,7 @@ The method `make_tc_weight_matrix()` takes the token context position matrix (tc
 For each token in tcPosMatrix, this method selects the type from the rows of twMTX and multiplies the value of each cell of the token's row by the corresponding value in the type's row of twMTX. The result is a matrix with the same size as tcPosMatrix but weighted values (tcWeightMTX).
 (Later, in the transition between tcWeightMTX and tokvecs)
 The rows of the second order co-occurrence matrix (soccMTX) should be the columns of tcPosMatrix. Thus, the `make_token_vector()` method, which takes soccMTX and tcWeightMTX as arguments, multiplies these two matrices, and the result is a matrix with as many rows as tcWeightMTX and tcPosMatrix (the tokens) and as many columns as soccMTX (the context words of the pmi matrix).
+
+8. The size of a matrix is not very important when computing cosine similarity, but it is for saving the file. A token vector matrix with 12 thousand rows (like I got with 'state' from ten years of COHA) takes quite a while to save, so in this case it's useful to make a sample of the matrix and store that. The method `sample` on a TVMatrix (e.g. `tvsample = tokvecs.sample()`) creates a random sample of 10% of the rows of the original matrix. That can be adjusted with the argument percent (default value 0.1).
+
+9. The file resulting from `tokvecs.save()` (same for its samples) can be loaded with `TVMatrix.load(filename, fmt='pmi')`. First it will be necessary to `from typetoken.Matrix import TVMatrix`.
