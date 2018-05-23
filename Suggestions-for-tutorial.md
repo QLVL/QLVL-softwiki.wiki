@@ -47,3 +47,13 @@ The rows of the second order co-occurrence matrix (soccMTX) should be the column
 8. The size of a matrix is not very important when computing cosine similarity, but it is for saving the file. A token vector matrix with 12 thousand rows (like I got with 'state' from ten years of COHA) takes quite a while to save, so in this case it's useful to make a sample of the matrix and store that. The method `sample` on a TVMatrix (e.g. `tvsample = tokvecs.sample()`) creates a random sample of 10% of the rows of the original matrix. That can be adjusted with the argument percent (default value 0.1).
 
 9. The file resulting from `tokvecs.save()` (same for its samples) can be loaded with `TVMatrix.load(filename, fmt='pmi')`. First it will be necessary to `from typetoken.Matrix import TVMatrix`.
+
+10. (From the API): To save the token level cosine similarity matrix, choose a name (if we have several for different subsets, we might want to add that to the filename) without an extension, and feed it to the `save()` method.
+```
+>>> filename = '{}/{}.tvmx.cos'.format(output_path, corpus_name)
+>>> tokvecCos.save(filename=filename)
+Saving matrix...
+Stored in files:
+	/home/mariana/COHA-II/COHA.tvmx.cos.meta
+	/home/mariana/COHA-II/COHA.tvmx.cos.npy
+```
