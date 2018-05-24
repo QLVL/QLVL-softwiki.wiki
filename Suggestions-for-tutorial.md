@@ -6,7 +6,7 @@ For the collocation matrix, you will need two files (which could of course be th
 That said:
 * When you generate a cosine similarity matrix, it will compare the rows, that is, the _target words_. The size of the cosine similarity matrix will then be AxA.
 * When you get the token level matrix, you will use the _target words_ as context features in the first step, but the features of the final matrix will be the _context words_. If you have C tokens, then, you will first generate a matrix of CxA and then end up with a matrix of CxB (B-dimensional token vectors). The cosine similarity matrix at vector level will be CxC.
-If your matrices are too large, the computing time might be too long, but the longer your vectors are, the more features you can compare. You might want to take this to account while filtering the frequency wordlists.
+If your matrices are too large, the computing time might be too long. It would seem that the time it takes to generate the collocation matrix depends on the number of rows more than the columns (a 10kx5k matrix took me almost an hour, a 5kx10k matrix took me half). But the longer your vectors are, the more features you can compare. You might want to take this to account while filtering the frequency wordlists.
 
 
 3. In section 1.5., after importing ColFreqManager, we need `from typetoken.Dict import CollocDict`.
