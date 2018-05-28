@@ -1,3 +1,5 @@
+We could add that the directory with the corpus can have directories inside.
+
 1. In section 1.4., the variable freqDict is actually itemDict from previous snippets. It should be the same name or there should be a clarification.
 
 2. I would add some warning on how the itemDict (or freqDict) will be used in the workflow, so it's easier to plan how they are going to be cut and why. My suggestions is something on the lines of:
