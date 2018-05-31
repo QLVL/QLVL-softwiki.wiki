@@ -1,6 +1,7 @@
 1. We could add that the directory with the corpus can have directories inside.
 
 2. In section 1.4., the variable freqDict is actually itemDict from previous snippets. It should be the same name or there should be a clarification.
+Also, the instruction to filter the frequency dictionary outside python is deprecated because it assumes the old format (word \t freq) instead of the json format.
 
 3. I would add some warning on how the itemDict (or freqDict) will be used in the workflow, so it's easier to plan how they are going to be cut and why. My suggestions is something on the lines of:
 The length of these files will determine the size of the matrices to be generated along the workflow. Their content will define the information available in them.
