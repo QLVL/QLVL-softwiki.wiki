@@ -33,6 +33,11 @@ Before using WCMatrix, WWMatrix, CCMatrix to load matrices, remember to import t
 ```
 
 7. In section 2.1. we reuse good old itemDict (renamed freqDict in section 1.4). It would be useful to remind the user to load it, because it's likely to have been done much earlier. It's used to get the frequency of the types for the token vectors, so it doesn't need to be the original itemDict, as long as it includes that type.
+```
+from typetoken.Dict import FrequencyDict
+filename = ...
+freqDict = FrequencyDict.load(filename, encoding = settings[encoding])
+```
 
 8. From Issue #10 Loading Matrices: the methods `make_tc_weight_matrix()` and `make_token_vector` are now class methods, so the following changes:
 ```
