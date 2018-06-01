@@ -77,7 +77,7 @@ After modifying the settings in "config.ini" file, you can import the _ConfigLoa
 ```
 The corpus_name variable is a name for your corpus or your project to include at the beginning of the filenames that you will generate. You can set it different to the real name of the corpus. The _corpus\_path_ is the directory of corpus. For example, if your corpus file directory is "/home/tao/corpus/en/BROWN\_family/Brown\_wpr-art", then the _corpus\_path_ should that and the corpus_name could be _Brown\_wpr-art_ or _Brown_, etc.
 
-#### 1.3 word frequencies from a corpus
+#### 1.3 Word frequencies from a corpus
 Before we start collecting co-occurrence data, we generate a simple frequency list from our corpus. If you already have a fnames file for all selected file names of corpus files, you can provide it for make_item_freq() method. Otherwise the method will process all files in corpus directory. It works recursively so it doesn't matter if the corpus directory has other directories inside.
 
 ```python
@@ -226,13 +226,13 @@ way/NN0       0.2361    0.2363    0.5706   -0.7126    0.2227   0.0927   -0.1604 
 Saving matrix to file...
 /home/tao/workdir/Brown_wpr-art/BrownNouns.wcmx.pmi.json
 ```
-These matrices have same format of default output filename.  
-__/output-path/corpus\_name.wcmx.freq.json__: the wordtype-by-contextfeature frequency matrix    
-__/output-path/corpus\_name.wcmx.pmi.json__: the wordtype-by-contextfeature PMI weighted matrix    
-__/output-path/corpus\_name.wwmx.cos.meta__: the meta data file of the wordtype-by-wordtype cosine similarity matrix  
-__/output-path/corpus\_name.wwmx.cos.npy__: the wordtype-by-wordtype cosine similarity matrix (numpy file)  
-__/output-path/corpus\_name.wwmx.simrank.meta__: the meta data file of the wordtype-by-wordtype similarity rank matrix  
-__/output-path/corpus\_name.wwmx.simrank.npy__: the wordtype-by-wordtype similarity rank matrix (numpy file)  
+> These matrices have same format of default output filename.  
+> __/output-path/corpus\_name.wcmx.freq.json__: the wordtype-by-contextfeature frequency matrix    
+> __/output-path/corpus\_name.wcmx.pmi.json__: the wordtype-by-contextfeature PMI weighted matrix    
+> __/output-path/corpus\_name.wwmx.cos.meta__: the meta data file of the wordtype-by-wordtype cosine similarity matrix  
+> __/output-path/corpus\_name.wwmx.cos.npy__: the wordtype-by-wordtype cosine similarity matrix (numpy file)  
+> __/output-path/corpus\_name.wwmx.simrank.meta__: the meta data file of the wordtype-by-wordtype similarity rank matrix  
+> __/output-path/corpus\_name.wwmx.simrank.npy__: the wordtype-by-wordtype similarity rank matrix (numpy file)  
 
 The cosine similarity matrix is the one used to generate the clouds. So if you want a type level cloud, this is the one; if you want a token level cloud, you want to jump now to token level and then apply this method to the final product.
 ```python
@@ -276,7 +276,7 @@ Stored in files:
 	/home/tao/workdir/Brown_wpr-art/BrownNouns.wwmx.simrank.meta
 	/home/tao/workdir/Brown_wpr-art/BrownNouns.wwmx.simrank.npy
 ```
-### 2 token-level workflow
+### 2 Token-level workflow
 The type of distributional semantic model used by QLVL on the token level, is an adaptation of the approach by Schütze (1998). The model constructs a token vector by averaging over the type vectors of the context words around the target token.
 As a first step, we have to collect information about the context words that co-occur with specific occurrences (tokens) of a word. This token-by-context information will be stored in a boolean matrix which will then be the input for the averaging over context type vectors.
 
