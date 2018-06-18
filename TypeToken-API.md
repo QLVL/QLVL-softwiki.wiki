@@ -33,8 +33,12 @@ CollocDict is a subclass of FrequencyDict.
 It has two attributes: freq_dict (inherited from FrequencyDict) and item2id (item to id mapping built on freq_dict).
 > Parameters:
 > * **data** (_input dict_) - dict to initialize FrequencyDict.
-> * **encoding** - string to specify the file encoding format of corpus files.
+> * **encoding** - string to specify the file encoding format of corpus files.  
 
+`equal(targetDict)` method compares two CollocDict objects and returns a boolean value. If the frequency dicts (attribute _freq_dict_) of them are the same, return _True_, else return _False_.  
+```python
+>>> collocDict.equal(targetDict)
+```
 ### Manager
 #### Overview
 `class Manager(corpus_name=None, settings=None)`  
