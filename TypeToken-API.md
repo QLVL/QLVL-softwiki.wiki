@@ -35,10 +35,17 @@ It has two attributes: freq_dict (inherited from FrequencyDict) and item2id (ite
 > * **data** (_input dict_) - dict to initialize FrequencyDict.
 > * **encoding** - string to specify the file encoding format of corpus files.  
 
+`reorder(order='freq', reverse=False)` method reorders the CollocDict object based on the passing _order_.  
+```python
+>>> collocDict.reorder(order='alpha', reverse=True)
+>>> collocDict.order
+```
+
 `equal(targetDict)` method compares two CollocDict objects and returns a boolean value. If the frequency dicts (attribute _freq_dict_) of them are the same, return _True_, else return _False_.  
 ```python
 >>> collocDict.equal(targetDict)
 ```
+
 ### Manager
 #### Overview
 `class Manager(corpus_name=None, settings=None)`  
