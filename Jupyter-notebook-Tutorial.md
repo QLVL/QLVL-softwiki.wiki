@@ -1,12 +1,20 @@
-### Jupyter notebook on remote server
-The r2d2 server has been installed ipython and Jupyter. But the installation procedure is also presented here. So you don't need to install your ipython or Jupyter environment on r2d2.  
-To use Jupyter notebook on remote server, first start Jupyter notebook service on that server. The ipython and Jupyter are installed currently only for the Python 2 virtual environment PY_VENV. So we have to first activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. Adding a & character after the shell command lets you continue to use the shell. You can also use _screen_ command or other ways to start jupyter notebook. After starting it, you can log out the server.  
+## Jupyter notebook on remote server
+The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.  
+To use Jupyter notebook on the remote server, first start Jupyter notebook service on that server. That will work for either Python2, Python3 and R notebooks.
+
+First we hav to activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. *If someone else is using a port, using that port would give you access to their user.*
+
+Adding a & character after the shell command lets you continue to use the shell. You can also use _screen_ command or other ways to start jupyter notebook. After starting it, you can log out the server.  
+
 ```shell
-[r2d2]$ source /home/aardvark/tools/VENV/PY_VENV/bin/activate
-(PY_VENV) [r2d2]$ jupyter notebook --no-browser --port=8889 &
+[r2d2]$ source /home/aardvark/tools/VENV/PY3_VENV/bin/activate
+(PY3_VENV) [r2d2]$ jupyter notebook --no-browser --port=8889 &
 [1] 38636
 ```
-Then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
+> The number of the port that you write in the shell is the port for the server.
+
+### If you have linux in your local computer
+In your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
 * -N tells ssh we won’t be running any remote processes using the connection. 
 * -f runs ssh in the background, so we don’t need to keep a terminal session running just for the tunnel. 
 * -L specifies that we’ll be forwarding a local port to a remote address and port. In this case, we’re forwarding port 8888 on our machine to port 8889 on the remote server.    
@@ -15,14 +23,25 @@ Here we use the default port number on local computer, which means at the same t
 ```shell
 [local]$ ssh -N -f -L 8888:localhost:8889 tao@r2d2.arts.kuleuven.be
 ```
-After the execution of this command, you can open your browser and use address localhost:8888 to Jupyter notebook on remote server. But before that, since Jupyter protects remote sessions by token and password, we have to enter the password for any Jupyter session on r2d2, which is __passwd4jupyter__.  
-#### Problem
+### If you have Windows in your local computer (and use PuTTY)
+In the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels
+Select a source port (like 8888, unless you're using Jupyter notebook locally too) and a destination (localhost:8889). The number after localhost must be the number of the port you assign to the remote server. In the Session section, you need [user@]r2d2.arts.kuleuven.be as Host Name.
+>Since we have to do this before actually signing to the server, try to make sure the port is free. If it's not, jupyter will assign you a new port but you won't be connected to it so you won't have access.
+>In any case, once in the server command line, you can run `ps -ef | grep jupyter` to check who is using jupyter and on which port. You can kill previous sessions of yours with `kill #processnumber`.
+
+### In both cases, after setting up the connection
+You can open your browser and use address localhost:8888 (or whatever port you assigned to your computer) to Jupyter notebook on remote server. But before that, since Jupyter protects remote sessions by token and password, we have to enter the password for any Jupyter session on r2d2, which is __passwd4jupyter__.
+> Mariana says: The only time that password worked for me, I entered Tao's session.
+In the console, once you run the jupyter notebook, you will get messages with the token number. You can copy and paste that. In many cases you don't need that at all.
+
+#### Problem with python2
 You may periodically get a message saying the file has changed from disk, do you want to overwrite or reload. If you want to block this annoying message, use %autosave 0 command in your ipython code.  
 ```ipython
 %autosave 0
 ```
 Then there would still be an error when you are trying to save the file, saying get a message _Unexpected error while saving file: snippets.ipynb 'module' object has no attribute 'fsync'_. But this seems not affect saving your file. So we just ignore it.
-### Installation
+
+## Installation
 In any Python environment (e.g. Python virtual environment in r2d2), use the _pip_ command to install dependent packages. Then you can use command _ipython_ to enter interaction environment of ipython. The usage of ipython console is similar as Python console.  
 ```shell
 $ pip install ipython urllib3 jupyter
