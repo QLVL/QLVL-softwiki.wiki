@@ -41,6 +41,9 @@ You may periodically get a message saying the file has changed from disk, do you
 ```
 Then there would still be an error when you are trying to save the file, saying get a message _Unexpected error while saving file: snippets.ipynb 'module' object has no attribute 'fsync'_. But this seems not affect saving your file. So we just ignore it.
 
+#### Installing R packages
+You should be able to install packages in your personal user and access them from your R notebooks. We've managed to do that at least from the console (not from the notebook), by choosing a French repository (Paris 1).
+
 ## Installation
 In any Python environment (e.g. Python virtual environment in r2d2), use the _pip_ command to install dependent packages. Then you can use command _ipython_ to enter interaction environment of ipython. The usage of ipython console is similar as Python console.  
 ```shell
