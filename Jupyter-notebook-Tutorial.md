@@ -4,10 +4,11 @@
   * [Windows](#Windows)
 
 ## Jupyter notebook on remote server
+### Start Jupyter on r2d2
 The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.  
 To use Jupyter notebook on the remote server, first start Jupyter notebook service on that server. That will work for either Python2, Python3 and R notebooks.
 
-First we hav to activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. *If someone else is using a port, using that port would give you access to their user.*
+First we have to activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. *If someone else is using a port, using that port would give you access to their user.*
 
 Adding a & character after the shell command lets you continue to use the shell. You can also use _screen_ command or other ways to start jupyter notebook. After starting it, you can log out the server.  
 
@@ -16,7 +17,10 @@ Adding a & character after the shell command lets you continue to use the shell.
 (PY3_VENV) [r2d2]$ jupyter notebook --no-browser --port=8889 &
 [1] 38636
 ```
+Note:
 > The number of the port that you write in the shell is the port for the server.
+> For starting jupyter, remember to use normal session of Putty to login r2d2, not to use *the tunnel settings* (by which you [connect to jupyter on r2d2 in you local computer](#Windows)) to login r2d2. In Putty's normal session, you can start jupyter notebook and let it run in background after you close the Putty session.
+> By doing this, after you close the session, jupyter notebook is still running on r2d2. Next time you only need to connect you local computer to the remote jupyter on r2d2. You don't need to start jupyter again.
 
 ### Linux
 If you have linux in your local computer, then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
@@ -29,8 +33,12 @@ Here we use the default port number on local computer, which means at the same t
 [local]$ ssh -N -f -L 8888:localhost:8889 tao@r2d2.arts.kuleuven.be
 ```
 ### Windows
-If you have Windows in your local computer (and use PuTTY), then in the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels.
-Select a source port (like 8888, unless you're using Jupyter notebook locally too) and a destination (localhost:8889). The number after localhost must be the number of the port you assign to the remote server. In the Session section, you need [user@]r2d2.arts.kuleuven.be as Host Name.
+If you have Windows in your local computer, open PuTTY and write the server name [user@]r2d2.arts.kuleuven.be as Host Name, then in the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels.  
+<img src="https://raw.githubusercontent.com/QLVL/QLVL-softwiki/master/imgs/jupyter-putty/step1.png" width="440" alt="flowchart" align=center />  
+Select a source port (like 8888, unless you're using Jupyter notebook locally too) and a destination (localhost:8889). The number after localhost must be the number of the port you assign to the remote server. Add it and you will see it in *Forwarded ports*.  
+<img src="https://raw.githubusercontent.com/QLVL/QLVL-softwiki/master/imgs/jupyter-putty/step2.png" width="440" alt="flowchart" align=center />  
+Go back to the Session, and you can save your session with a session name. Then it will be added into your session list. Next time you can click the specific session, and open it.  
+<img src="https://raw.githubusercontent.com/QLVL/QLVL-softwiki/master/imgs/jupyter-putty/step3.png" width="440" alt="flowchart" align=center />  
 >Since we have to do this before actually signing to the server, try to make sure the port is free. If it's not, jupyter will assign you a new port but you won't be connected to it so you won't have access.
 >In any case, once in the server command line, you can run `ps -ef | grep jupyter` to check who is using jupyter and on which port. You can kill previous sessions of yours with `kill #processnumber`.
 
