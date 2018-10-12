@@ -16,7 +16,7 @@ For first time user, here is the brief procedures:
   * Set jupyter configuration and password
   * Start jupyter notebook
 
-> These operations are all executed in the remote server r2d2. And after these, jupyter notebook will keep running after you close the PuTTY session.
+  > These operations are all executed in the remote server r2d2. And after these, jupyter notebook will keep running after you close the PuTTY session.
 
 * Use PuTTY (with Tunnel settings) to login r2d2, while nearly do nothing in r2d2
   * Open browser in local computer and use http://localhost:8888 (replace 8888 by your port number)
@@ -36,7 +36,7 @@ Verify password: ****
 ```
 More details are in [set jupyter password](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html).
 
-### Start Jupyter on r2d2 
+### Start Jupyter notebook on r2d2 
 To use Jupyter notebook on the remote server, first start Jupyter notebook service on that server. That will work for either Python2, Python3 and R notebooks.
 
 First we have to activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. *If someone else is using a port, using that port would give you access to their user.*
@@ -53,7 +53,7 @@ Note:
 > For starting jupyter, remember to use normal session of Putty to login r2d2, not to use *the tunnel settings* (by which you [connect to jupyter on r2d2 in you local computer](#Windows)) to login r2d2. In Putty's normal session, you can start jupyter notebook and let it run in background after you close the Putty session.
 > By doing this, after you close the session, jupyter notebook is still running on r2d2. Next time you only need to connect you local computer to the remote jupyter on r2d2. You don't need to start jupyter again.
 
-### Connect to jupyter notebook on r2d2
+### Connect local computer to jupyter notebook on r2d2
 #### Linux
 If you have linux in your local computer, then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
 * -N tells ssh we won’t be running any remote processes using the connection. 
