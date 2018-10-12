@@ -5,6 +5,7 @@
   * [Connect to jupyter notebook on r2d2](#connect-to-jupyter-notebook-on-r2d2)
     * [Linux](#Linux)
     * [Windows](#Windows)
+* [Install Jupyter notebook](#installation)
 
 ## Jupyter notebook on remote server
 The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.
@@ -74,7 +75,6 @@ Go back to the Session, and you can save your session with a session name. Then 
 >In any case, once in the server command line, you can run `ps -ef | grep jupyter` to check who is using jupyter and on which port. You can kill previous sessions of yours with `kill #processnumber`.
 
 ### In both cases, after setting up the connection
-[jupyter passwd](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html)
 
 You can open your browser and use address localhost:8888 (or whatever port you assigned to your computer) to Jupyter notebook on remote server. But before that, since Jupyter protects remote sessions by token and password, we have to enter the password for any Jupyter session on r2d2, which is __passwd4jupyter__.
 > Mariana says: The only time that password worked for me, I entered Tao's session.
