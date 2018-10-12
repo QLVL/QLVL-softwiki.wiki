@@ -43,6 +43,8 @@ Go back to the Session, and you can save your session with a session name. Then 
 >In any case, once in the server command line, you can run `ps -ef | grep jupyter` to check who is using jupyter and on which port. You can kill previous sessions of yours with `kill #processnumber`.
 
 ### In both cases, after setting up the connection
+[jupyter passwd](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html)
+
 You can open your browser and use address localhost:8888 (or whatever port you assigned to your computer) to Jupyter notebook on remote server. But before that, since Jupyter protects remote sessions by token and password, we have to enter the password for any Jupyter session on r2d2, which is __passwd4jupyter__.
 > Mariana says: The only time that password worked for me, I entered Tao's session.
 In the console, once you run the jupyter notebook, you will get messages with the token number. You can copy and paste that. In many cases you don't need that at all.
