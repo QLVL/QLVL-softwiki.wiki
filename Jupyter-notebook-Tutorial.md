@@ -1,11 +1,41 @@
 ## Table of Content
-* [Connect to jupyter notebook on remote server](#Jupyter-notebook-on-remote-server)
-  * [Linux](#Linux)
-  * [Windows](#Windows)
+* [Jupyter notebook on remote server](#jupyter-notebook-on-remote-server)
+  * [Set password](#automatic-password-setup)
+  * [Start jupyter](#start-jupyter-on-r2d2)
+  * [Connect to jupyter notebook on r2d2](#connect-to-jupyter-notebook-on-r2d2)
+    * [Linux](#Linux)
+    * [Windows](#Windows)
 
 ## Jupyter notebook on remote server
-### Start Jupyter on r2d2
-The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.  
+The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.
+
+For first time user, here is the brief procedures:
+* Use PuTTY (normal session) to login r2d2  
+  * Enter into Python virtual environment
+  * Set jupyter configuration and password
+  * Start jupyter notebook
+
+These operations are all executed in the remote server r2d2. And after these, jupyter notebook will keep running after you close the PuTTY session.
+
+* Use PuTTY (with Tunnel settings) to login r2d2, while nearly do nothing in r2d2
+  * Open browser in local computer and use http://localhost:8888 (replace 8888 by your port number)
+
+### Automatic Password setup
+Before starting jupyter notebook, set a password first then you don't need to copy the *token* every time you login.  
+```shell
+[r2d2]$ source /home/aardvark/tools/VENV/PY3_VENV/bin/activate
+(PY3_VENV) [r2d2]$ jupyter notebook --generate-config
+```
+This command will create a folder of jupyter configurations in you user folder: `/home/USERNAME/.jupyter`.  
+```shell
+(PY3_VENV) [r2d2]$ jupyter notebook password
+Enter password:  ****
+Verify password: ****
+[NotebookPasswordApp] Wrote hashed password to /home/USERNAME/.jupyter/jupyter_notebook_config.json
+```
+More details are in [set jupyter password](https://jupyter-notebook.readthedocs.io/en/stable/public_server.html).
+
+### Start Jupyter on r2d2 
 To use Jupyter notebook on the remote server, first start Jupyter notebook service on that server. That will work for either Python2, Python3 and R notebooks.
 
 First we have to activate the python virtual environment and then start Jupyter notebook service without opening browser and specify a port number. Since the default port number of Jupyter notebook is 8888, we use some number other than 8888 here. *If someone else is using a port, using that port would give you access to their user.*
@@ -22,7 +52,8 @@ Note:
 > For starting jupyter, remember to use normal session of Putty to login r2d2, not to use *the tunnel settings* (by which you [connect to jupyter on r2d2 in you local computer](#Windows)) to login r2d2. In Putty's normal session, you can start jupyter notebook and let it run in background after you close the Putty session.
 > By doing this, after you close the session, jupyter notebook is still running on r2d2. Next time you only need to connect you local computer to the remote jupyter on r2d2. You don't need to start jupyter again.
 
-### Linux
+### Connect to jupyter notebook on r2d2
+#### Linux
 If you have linux in your local computer, then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
 * -N tells ssh we won’t be running any remote processes using the connection. 
 * -f runs ssh in the background, so we don’t need to keep a terminal session running just for the tunnel. 
@@ -32,7 +63,7 @@ Here we use the default port number on local computer, which means at the same t
 ```shell
 [local]$ ssh -N -f -L 8888:localhost:8889 tao@r2d2.arts.kuleuven.be
 ```
-### Windows
+#### Windows
 If you have Windows in your local computer, open PuTTY and write the server name [user@]r2d2.arts.kuleuven.be as Host Name, then in the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels.  
 <img src="https://raw.githubusercontent.com/QLVL/QLVL-softwiki/master/imgs/jupyter-putty/step1.png" width="440" alt="flowchart" align=center />  
 Select a source port (like 8888, unless you're using Jupyter notebook locally too) and a destination (localhost:8889). The number after localhost must be the number of the port you assign to the remote server. Add it and you will see it in *Forwarded ports*.  
