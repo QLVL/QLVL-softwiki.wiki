@@ -1,3 +1,8 @@
+## Table of Content
+* [Connect to jupyter notebook on remote server](#Jupyter-notebook-on-remote-server)
+  * [Linux](#Linux)
+  * [Windows](#Windows)
+
 ## Jupyter notebook on remote server
 The r2d2 server has ipython and Jupyter installed (**and now also an R kernel for Jupyter**). But the installation procedure is also presented here (at the end). You don't need to install your ipython or Jupyter environment on r2d2.  
 To use Jupyter notebook on the remote server, first start Jupyter notebook service on that server. That will work for either Python2, Python3 and R notebooks.
@@ -13,8 +18,8 @@ Adding a & character after the shell command lets you continue to use the shell.
 ```
 > The number of the port that you write in the shell is the port for the server.
 
-### If you have linux in your local computer
-In your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
+### Linux
+If you have linux in your local computer, then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
 * -N tells ssh we won’t be running any remote processes using the connection. 
 * -f runs ssh in the background, so we don’t need to keep a terminal session running just for the tunnel. 
 * -L specifies that we’ll be forwarding a local port to a remote address and port. In this case, we’re forwarding port 8888 on our machine to port 8889 on the remote server.    
@@ -23,8 +28,8 @@ Here we use the default port number on local computer, which means at the same t
 ```shell
 [local]$ ssh -N -f -L 8888:localhost:8889 tao@r2d2.arts.kuleuven.be
 ```
-### If you have Windows in your local computer (and use PuTTY)
-In the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels.
+### Windows
+If you have Windows in your local computer (and use PuTTY), then in the left panel of the PuTTY configuration window, go to Connection>SSH>Tunnels.
 Select a source port (like 8888, unless you're using Jupyter notebook locally too) and a destination (localhost:8889). The number after localhost must be the number of the port you assign to the remote server. In the Session section, you need [user@]r2d2.arts.kuleuven.be as Host Name.
 >Since we have to do this before actually signing to the server, try to make sure the port is free. If it's not, jupyter will assign you a new port but you won't be connected to it so you won't have access.
 >In any case, once in the server command line, you can run `ps -ef | grep jupyter` to check who is using jupyter and on which port. You can kill previous sessions of yours with `kill #processnumber`.
