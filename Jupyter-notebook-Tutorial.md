@@ -16,7 +16,7 @@ For first time user, here is the brief procedures:
   * Set jupyter configuration and password
   * Start jupyter notebook
 
-These operations are all executed in the remote server r2d2. And after these, jupyter notebook will keep running after you close the PuTTY session.
+> These operations are all executed in the remote server r2d2. And after these, jupyter notebook will keep running after you close the PuTTY session.
 
 * Use PuTTY (with Tunnel settings) to login r2d2, while nearly do nothing in r2d2
   * Open browser in local computer and use http://localhost:8888 (replace 8888 by your port number)
