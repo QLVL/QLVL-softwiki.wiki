@@ -1,7 +1,8 @@
 ## Table of Content
+* [FrequencyDict](#frequencydict)
 * [CollocDict](#collocdict)
 
-### FrequencyDict - Item frequency dictionary
+### FrequencyDict
 #### Overview
 `class FrequencyDict(data=None, encoding='utf-8')`  
 Class for item frequency dictionary.  
