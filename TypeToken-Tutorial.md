@@ -33,7 +33,7 @@ Use the _python_ of virtual environment to go to python interactive console. The
 >>> import sys
 >>> sys.path.append("/home/aardvark/code/typetokenQLVL")
 ```
-The "config.ini" file in the package consists of the default parameter settings, including basic information on the format of a corpus. In your real research, some parameter settings should be modified. A good way to change settings is that copy the "config.ini" file to your working directory and modify it based on your requirements. You should change those settings in the new "config.ini" file if they are different from the default settings and remove other redundant parameters:
+The "config.ini" file in the package/folder (current useful package is `typetoken3`) consists of the default parameter settings, including basic information on the format of a corpus. In your real research, some parameter settings should be modified. A good way to change settings is that copy the "config.ini" file ("/home/aardvark/code/typetokenQLVL/typetoken3/config.ini") to your working directory and modify it based on your requirements. You should change those settings in the new "config.ini" file if they are different from the default settings and remove other redundant parameters:
 ```roboconf
 file-encoding=utf-8
 ```
