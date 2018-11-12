@@ -4,14 +4,12 @@ As the flowchart 1 below shows, the _typeToken_ workflow is subdivided in three 
 ### 1. Type-level workflow
 This section describes how to build a type-level Word Space. Code examples will be displayed in boxes as if executed in an interactive session. As a convention, we use $ as the prompt symbol for Linux command line, and >>> as the prompt symbol for python sessions.   
 #### 1.1 Use Python virtual environment
-The _typetoken_ package has been cloned from QLVL github repository as _typetokenQLVL_ to differentiate it from the _typeToken_ directory. In the directory _/home/aardvark/code/typetokenQLVL/_ you can find a pdf file of this tutorial.
+The _typetoken_ code is in the directory _/home/aardvark/code/typetokenQLVL/_ (using _typetokenQLVL_ to differentiate it from the original _typeToken_ directory).
 ```shell
 $ ls /home/aardvark/code
 tokenclouds typeToken typetokenQLVL
-$ ls /home/aardvark/code/typetokenQLVL/*.pdf
-tutorial.pdf
 ```
-Since many required packages such as _scipy_ have not been installed for the default _python_ on r2d2 and robin servers, you can use the _python_ provided by a python virtual environment. Python virtual environments are provided in __/home/aardvark/tools/VENV__ directory. This directory includes two virtual environments respectively for Python 2 and 3. The following code box shows the procedure to use. First you should activate the environment by _source_ command. And then there would be an indicator (PY\_VENV) before your command line. This means you are now working in a python virtual environment. The _python_ you used here is different with the default _python_ of server. To leave this virtual environment, you can use command _deactivate_.
+Since many required packages such as _scipy_ have not been installed for the default _python_ on r2d2 and robin servers, you can use the _python_ provided by a python virtual environment. Python virtual environments are provided in __/home/aardvark/tools/VENV__ directory. This directory includes two virtual environments respectively for Python 2 and 3. The following code box shows the procedure to use. First you should activate the environment by _source_ command. And then there would be an indicator (PY\_VENV) before your command line. This means you are now working in a python virtual environment. The _python_ you used here is different with the default _python_ of server. To leave this virtual environment, you can use command _deactivate_. **The Python 3 version is preferred**.
 ```shell
 $ source /home/aardvark/tools/VENV/PY_VENV/bin/activate
 (PY_VENV) [...]$ python --version
@@ -26,7 +24,9 @@ Python 3.6.4
 [...]$ which python
 /usr/bin/python
 ```
-Currently the module only supports Python 2. After activating the virtual environment, we can also use commands to start Jupyter notebook on this remote server and use it on your local computer. There is another small tutorial on how to use Jupyter notebook on a remote server. And there is also an ipython snippets file _/home/aardvark/code/typetokenQLVL/snippets.ipynb_ in the _typetoken) folder. To run your own code, you can create a new ipython file or copy a snippets.ipynb file in your own folder, use Python console to code line by line, or create a new python file or copy a snippets.py file. All the codes presented below could be executed the same on Jupyter notebook as on Python.
+After activating the virtual environment, we can also use commands to start Jupyter notebook on this remote server and use it on your local computer. There is another small tutorial on how to use Jupyter notebook on a remote server. And there are also ipython snippets files about how to use the _typetoken_ model in the folder `/home/aardvark/code/typetokenQLVL/snippets`.
+
+To run your own code, you can create a new ipython file or copy a snippets.ipynb file in your own folder, use Python console to code line by line, or create a new python file or copy a snippets.py file. All the codes presented below could be executed the same on Jupyter notebook as on Python.
 #### 1.2 Parameter Settings
 Use the _python_ of virtual environment to go to python interactive console. The following code adds your _typetokenQLVL_ package to the system paths. The path is the father directory of the real _typetoken_ package. Then we can import modules from the _typetoken_ package.
 ```python
