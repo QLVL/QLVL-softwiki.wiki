@@ -25,3 +25,8 @@ ubuntu@ip-172-31-40-3:~$ su
 Password: 
 root@ip-172-31-40-3:/home/ubuntu# 
 ```
+But if you try to login as root, there will be an error `Please login as the user "ubuntu" rather than the user "root"`. This is because AWS only allows users to login as `ubuntu` not `root` to keep save.  
+You can remove the following things in file `/root/authorized_keys`:
+```
+no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please login as the user \"ubuntu\" rather than the user \"root\".';echo;sleep 10"
+```
