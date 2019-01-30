@@ -11,4 +11,8 @@ This private key will be ignored.
 Load key "./qlvl-free.pem": bad permissions
 Permission denied (publickey).
 ```
-Use command `sudo chmod 400 /path/to/key.pem` to change permissions of this key file.
+Use command `sudo chmod 400 /path/to/key.pem` to change permissions of this key file.  
+Then use the default user name `ubuntu` for Ubuntu systems on AWS.
+```
+~/.ssh$ ssh ubuntu@35.180.131.159 -i ./qlvl-free.pem
+```
