@@ -14,3 +14,14 @@ Then use the default user name `ubuntu` for Ubuntu systems on AWS.
 ```
 ~/.ssh$ ssh ubuntu@35.180.131.159 -i ./qlvl-free.pem
 ```
+
+First-time a user must login as `ubuntu`. After login, one can reset root password.
+```
+ubuntu@ip-172-31-40-3:~$ sudo passwd root
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+ubuntu@ip-172-31-40-3:~$ su
+Password: 
+root@ip-172-31-40-3:/home/ubuntu# 
+```
