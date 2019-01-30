@@ -1,7 +1,7 @@
 
 
 ```
-enzocxt@Ubuntu-KUL:~/.ssh$ ssh ec2-user@35.180.131.159 -i ./qlvl-free.pem 
+~/.ssh$ ssh ec2-user@35.180.131.159 -i ./qlvl-free.pem 
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -11,3 +11,4 @@ This private key will be ignored.
 Load key "./qlvl-free.pem": bad permissions
 Permission denied (publickey).
 ```
+Use command `sudo chmod 400 /path/to/key.pem` to change permissions of this key file.
