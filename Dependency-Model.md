@@ -23,4 +23,17 @@ apple	NN	apple	6	3	dobj
 ...
 ```
 
-## 
+## Result
+The result matches/relations are stored, for each template, in a list of tuples of `words/types`.  
+For example, `(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has matches:
+```
+'boy/NN', 'eat/VBZ'
+'boy/NNS', 'live/VBP'
+'boy/NN', 'close/VBZ'
+'door/NN', 'close/VBZ'
+'door/NN', 'open/VBZ'
+'girl/NN', 'open/VBZ'
+'boy/NN', 'give/VBZ'
+'girl/NN', 'give/VBZ'
+'girl/NNS', 'give/VB'
+```
