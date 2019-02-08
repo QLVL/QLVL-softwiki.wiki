@@ -128,6 +128,8 @@ HYDRA   NP      (unknown)       27      29      dep
 **Output file size** is around 280MB for directly saving Python object. Improvements would be 1) replacing string of words by integer, 2) saving as json format.
 
 ### TODO
+**Transform matches to co-ocurrence matrix**
+
 **Directional Graph**
 
 **Corpus file context must be separated by sentence**
