@@ -137,7 +137,8 @@ Number of matches for each template:
 
 ## TODO
 ### Transform matches to co-ocurrence matrix
-`(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ'`. And `(\w+/NN)\w*:(pobj):(\w+/IN)\w*:(prep):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ':(prep)'apple/NN'`.
+`(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ'`.  
+And `(\w+/NN)\w*:(pobj):(\w+/IN)\w*:(prep):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ':(prep)'apple/NN'`.
 
 Given a target word `eat/VBZ`, get all path matches that include such target word. Then for our toy example, we have:
 ```
@@ -147,6 +148,6 @@ Given a target word `eat/VBZ`, get all path matches that include such target wor
 ```
 Then `eat/VBZ` has context features `'boy/NN':(nsubj):*`, `'apple/NN':(dobj):*`, `'boy/NN':(nsubj):*:(dobj):'apple/NN'`.
 
-**Directional Graph**
-
-**Corpus file context must be separated by sentence**
+### Corpus format
+Current dependency model can only process file context which is separated into sentences.  
+**Is there any corpus without sentence separation that would use the dependency model? How to deal with this problem?**
