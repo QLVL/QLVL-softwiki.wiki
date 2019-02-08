@@ -86,7 +86,7 @@ For example, `(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has 9 matches (each sentence has a
 ```
 
 ## A large example
-`encow14ax03.xml` file is originally 26GB. This corpus file contains 30804289 sentences. Since current our model can only utilize multicores for many corpus files, we have to split this large file into smaller ones (each one contain 100,000 sentences). 
+`encow14ax03.xml` file is originally 26GB. This corpus file contains 30804289 sentences. Since the current model can only utilize multicores for many corpus files, we have to split this large file into smaller ones (each one contain 100,000 sentences).
 
 The following is an example sentence (originally there were tags like `<nc>` between normal lines):
 ```
@@ -122,3 +122,12 @@ HYDRA   NP      (unknown)       27      29      dep
 .       SENT    .       29      24      punct
 </s>
 ```
+
+**Time cost** on r2d2 (with 23 cores) is around 1 hour. The time complexity is not exactly proportional to the size of the corpus but proportional to the number of sentences.
+
+**Output file size** is around 280MB for directly saving Python object. Improvements would be 1) replacing string of words by integer, 2) saving as json format.
+
+### TODO
+**Directional Graph**
+
+**Corpus file context must be separated by sentence**
