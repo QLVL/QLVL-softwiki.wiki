@@ -86,7 +86,7 @@ For example, `(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has 9 matches (each sentence has a
 ```
 
 ## A large example
-`encow14ax03.xml` file is originally 26GB. This corpus file contains 30804289 sentences. Since the current model can only utilize multicores for many corpus files, we have to split this large file into smaller ones (each one contain 100,000 sentences).
+`encow14ax03.xml` file is originally 26GB. This corpus file contains 30,804,289 sentences. Since the current model can only utilize multicores for many corpus files, we have to split this large file into smaller ones (each one contain 100,000 sentences).
 
 The following is an example sentence (originally there were tags like `<nc>` between normal lines):
 ```
@@ -123,12 +123,29 @@ HYDRA   NP      (unknown)       27      29      dep
 </s>
 ```
 
+Number of matches for each template:
+* `(\w+/NN)\w*:(nsubj):(\w+/V)\w*`: 1,076,066
+* `(\w+/NN)\w*:(dobj):(\w+/V)\w*`: 1,484,833
+* `(\w+/NN)\w*:(amod):(\w+/JJ)\w*`: 234,219
+* `(\w+/NN)\w*:(pobj):(\w+/IN)\w*:(prep):(\w+/V)\w*`: 305,819
+* `(\w+/NN)\w*:(nsubj):(\w+/V)\w*:(dobj):(\w+/N.)\w*`: 2,309,336
+* `(\w+/NN)\w*:(dobj):\w+/(V)\w*:(nsubj):(\w+/N.)\w*`: 1,415,571
+
 **Time cost** on r2d2 (with 23 cores) is around 1 hour. The time complexity is not exactly proportional to the size of the corpus but proportional to the number of sentences.
 
-**Output file size** is around 280MB for directly saving Python object. Improvements would be 1) replacing string of words by integer, 2) saving as json format.
+**Output file size** is around 280MB for directly saving Python object. Improvements would be 1) change the type of words from *string* to *integer*, 2) saving as json format.
 
-### TODO
-**Transform matches to co-ocurrence matrix**
+## TODO
+### Transform matches to co-ocurrence matrix
+`(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ'`. And `(\w+/NN)\w*:(pobj):(\w+/IN)\w*:(prep):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ':(prep)'apple/NN'`.
+
+Given a target word `eat/VBZ`, get all path matches that include such target word. Then for our toy example, we have:
+```
+'boy/NN':(nsubj):'eat/VBZ'
+'apple/NN':(dobj):'eat/VBZ'
+'boy/NN':(nsubj):'eat/VBZ':(dobj):'apple/NN'
+```
+Then `eat/VBZ` has context features `'boy/NN':(nsubj):*`, `'apple/NN':(dobj):*`, `'boy/NN':(nsubj):*:(dobj):'apple/NN'`.
 
 **Directional Graph**
 
