@@ -135,6 +135,12 @@ Number of matches for each template:
 
 **Output file size** is around 280MB for directly saving Python object. Improvements would be 1) change the type of words from *string* to *integer*, 2) saving as json format.
 
+## Integration
+### qlvl
+* Vocab: represent the vocabulary of a corpus and wrap a python dict of string word to integer indices
+* TypeTokenMatrix: wrapper matrix class with the matrix object represented by numpy array or scipy sparse matrix, and row item list and column item list
+* Multicore template workflow for processing corpus files: procedures of counting frequency list, collocation matrix, tokens have similar template workflow
+
 ## TODO
 ### Transform matches to co-ocurrence matrix
 `(\w+/NN)\w*:(nsubj):(\w+/V)\w*` has a match for the first toy sentence: `'boy/NN':(pobj):'eat/VBZ'`.  
