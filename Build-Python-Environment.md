@@ -52,6 +52,7 @@ Successfully built ujson dill regex cytoolz wrapt toolz
 Installing collected packages: cymem, preshed, ujson, dill, regex, murmurhash, plac, msgpack, toolz, cytoolz, wrapt, msgpack-numpy, thinc, spacy
 Successfully installed cymem-2.0.2 cytoolz-0.9.0.1 dill-0.2.9 msgpack-0.5.6 msgpack-numpy-0.4.3.2 murmurhash-1.0.1 plac-0.9.6 preshed-2.0.1 regex-2018.1.10 spacy-2.0.18 thinc-6.12.1 toolz-0.9.0 ujson-1.35 wrapt-1.10.11
 ```
+**Remember** to switch back to the normal user for other tasks.
 
 ## Use existing Python to build virtual environment
 There is a compiled Python 3.6 in `/home/aardvark/tools/.local/python3/bin/python3.6` and also a system Python 3.2 in `/usr/bin/python` on r2d2. With an existing Python, one could easily build a Python virtual environment. ([Additional info](https://packaging.python.org/guides/installing-using-pip-and-virtualenv/))
