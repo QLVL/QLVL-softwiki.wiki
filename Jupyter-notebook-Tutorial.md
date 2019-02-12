@@ -53,6 +53,9 @@ Note:
 > For starting jupyter, remember to use normal session of Putty to login r2d2, not to use *the tunnel settings* (by which you [connect to jupyter on r2d2 in you local computer](#Windows)) to login r2d2. In Putty's normal session, you can start jupyter notebook and let it run in background after you close the Putty session.
 > By doing this, after you close the session, jupyter notebook is still running on r2d2. Next time you only need to connect you local computer to the remote jupyter on r2d2. You don't need to start jupyter again.
 
+Another **note** for Putty on Windows:
+> If you start jupyter by Putty on Windows, after starting, deactivate it and use `exit` command to exit Putty. Then jupyter will continue running on the background. And you don't need to start jupyter every time you want to use it.
+
 ### Connect local computer to jupyter notebook on r2d2
 #### Linux
 If you have linux in your local computer, then in your local computer, use _ssh_ command to connect the Jupyter notebook service of the remote server.  
