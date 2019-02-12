@@ -45,7 +45,17 @@ venv@r2d2:~$ source /home/envs/VENV/PYENV/bin/activate
 ```
 Now under this environment, you can install packages like `pip install numpy` and also do anything with Python.
 
-
+## Run Jupyter
+Before starting jupyter notebook, set a password first then you don't need to copy the token every time you login. Password for jupyter is `passwd4jupyter`.
+```
+(PYENV) tao@r2d2:~$ jupyter notebook --generate-config
+Overwrite /home/tao/.jupyter/jupyter_notebook_config.py with default config? [y/N]y
+Writing default config to: /home/tao/.jupyter/jupyter_notebook_config.py
+(PYENV) tao@r2d2:~$ jupyter notebook password
+Enter password:
+Verify password:
+[NotebookPasswordApp] Wrote hashed password to /home/tao/.jupyter/jupyter_notebook_config.json
+```
 
 ## Build Python 3.7
 ```
