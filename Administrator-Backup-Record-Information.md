@@ -1,3 +1,7 @@
+## Table of Contents
+* [User venv](#New-)
+* [Use existing Python to build virtual environment](#Use-existing-Python-to-build-virtual-environment)
+
 ## New user **venv** on r2d2
 The virtual user **venv** is created for managing all virtual environments and its password is `passwd4venv`.
 ```
@@ -11,6 +15,36 @@ passwd: password updated successfully
 tao@r2d2:~$ sudo usermod -d /home/envs -g users venv
 ```
 When managing virtual environments, switch to user `venv` by `su venv`.
+
+## Use existing Python to build virtual environment
+There is a compiled Python 3.6 in `/home/aardvark/tools/.local/python3/bin/python3.6` and also a system Python 3.2 in `/usr/bin/python` on r2d2. With an existing Python, one could easily build a Python virtual environment. ([Additional info](https://packaging.python.org/guides/installing-using-pip-and-virtualenv/))
+### Link this Python to target folder (Optional)
+Create a link file of Python3 to `/home/envs/local/bin`
+```
+venv@r2d2:~/local/bin$ ln -s /home/aardvark/tools/.local/python3/bin/python3.6 /home/envs/local/bin/python3.6
+venv@r2d2:~/local/bin$ ln -s /home/envs/local/bin/python3.6 /home/envs/local/bin/python3
+```
+### Create a virtual environment with this Python
+Here I use the user `venv` as an example. If you want to create Python virtual environment for your own, you don't need to switch to `venv`.
+
+Create a folder for virtual environment with command `/path/to/python /path/to/virtualenv.py /path/to/folder` (for `virtualenv.py` you can directly use `/home/envs/packages/virtualenv-15.1.0/virtualenv.py`). Remember to use the correct Python. So it is better to provide the full path to that Python.
+```
+venv@r2d2:~$ /home/envs/local/bin/python3 /home/envs/packages/virtualenv-15.1.0/virtualenv.py /home/envs/VENV/PYENV
+Using base prefix '/home/aardvark/tools/.local/python3'
+New python executable in /home/envs/VENV/PYENV/bin/python3
+Also creating executable in /home/envs/VENV/PYENV/bin/python
+Installing setuptools, pip, wheel...done.
+```
+Then in the folder which you set the path and name, pip has been generated inside (`/home/envs/VENV/PYENV/bin/pip`).
+
+Activate this virtual environment and the default Python in this environment is the one you set when creating this environment.
+```
+venv@r2d2:~$ source /home/envs/VENV/PYENV/bin/activate
+(PYENV) venv@r2d2:~$ which python
+/home/envs/VENV/PYENV/bin/python
+```
+Now under this environment, you can install packages like `pip install numpy` and also do anything with Python.
+
 
 ## Build Python 3.7
 ```
