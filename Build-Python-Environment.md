@@ -1,22 +1,32 @@
 ## Use current Python to build virtual environment
-There is a compiled Python 3.6 in `/home/aardvark/tools/.local/python3/bin/python3.6` and also a system Python 3.2 in `/usr/bin/python`
-
+There is a compiled Python 3.6 in `/home/aardvark/tools/.local/python3/bin/python3.6` and also a system Python 3.2 in `/usr/bin/python` on r2d2. With an existing Python, one could easily build a Python virtual environment.
+### Link this Python to target folder (Optional)
 Create a link file of Python3 to `/home/envs/local/bin`
 ```
-tao@r2d2:/home/envs/local/bin$ ln -s /home/aardvark/tools/.local/python3/bin/python3.6 /home/envs/local/bin/python3.6
-tao@r2d2:/home/envs/local/bin$ ln -s /home/envs/local/bin/python3.6 /home/envs/local/bin/python3
+venv@r2d2:~/local/bin$ ln -s /home/aardvark/tools/.local/python3/bin/python3.6 /home/envs/local/bin/python3.6
+venv@r2d2:~/local/bin$ ln -s /home/envs/local/bin/python3.6 /home/envs/local/bin/python3
 ```
-Create a virtual environment for this Python.
+### Create a virtual environment with this Python
+Here I use the user `venv` as an example. If you want to create Python virtual environment for your own, you don't need to switch to `venv`.
+
+Create a folder for virtual environment with command `/path/to/python /path/to/virtualenv.py /path/to/folder`. Remember to use the correct Python. So it is better to provide the full path to that Python.
 ```
-tao@r2d2:/home/envs/packages/virtualenv-15.1.0$ /home/envs/local/bin/python3 virtualenv.py /home/envs/VENV/PYENV
+venv@r2d2:~$ /home/envs/local/bin/python3 /home/envs/packages/virtualenv-15.1.0/virtualenv.py /home/envs/VENV/PYENV
 Using base prefix '/home/aardvark/tools/.local/python3'
 New python executable in /home/envs/VENV/PYENV/bin/python3
 Also creating executable in /home/envs/VENV/PYENV/bin/python
 Installing setuptools, pip, wheel...done.
 ```
+Then in the folder which you set the path and name, pip has been generated inside (`/home/envs/VENV/PYENV/bin/pip`).
 
-## Create a new user **venv**
-This is a virtual user for managing all virtual environments and its password is `passwd4venv`
+Activate this virtual environment and the default Python in this environment is the one you set when creating this environment.
+```
+venv@r2d2:~$ source /home/envs/VENV/PYENV/bin/activate
+(PYENV) venv@r2d2:~$ which python
+/home/envs/VENV/PYENV/bin/python
+```
+
+The virtual user **venv** is created for managing all virtual environments and its password is `passwd4venv`.
 ```
 tao@r2d2:~$ sudo useradd venv
 [sudo] password for tao: 
@@ -24,11 +34,10 @@ tao@r2d2:~$ sudo passwd venv
 Enter new UNIX password: 
 Retype new UNIX password: 
 passwd: password updated successfully
-```
-Set home directory for it and add groups:
-```
+# Set home directory for it and add groups:
 tao@r2d2:~$ sudo usermod -d /home/envs -g users venv
 ```
+When managing virtual environments, switch to user `venv` by `su venv`, and 
 
 ## Build Python 3.7
 ```
