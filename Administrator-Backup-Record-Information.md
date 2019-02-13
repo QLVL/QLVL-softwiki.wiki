@@ -45,6 +45,24 @@ venv@r2d2:~$ source /home/envs/VENV/PYENV/bin/activate
 ```
 Now under this environment, you can install packages like `pip install numpy` and also do anything with Python.
 
+### Python2
+Error when building Python2 virtual environment.
+```
+venv@r2d2:~$ /home/envs/local/bin/python2.7 /home/envs/packages/virtualenv-15.1.0/virtualenv.py /home/envs/VENV/PY2ENV
+New python executable in /home/envs/VENV/PY2ENV/bin/python2.7
+Also creating executable in /home/envs/VENV/PY2ENV/bin/python
+Traceback (most recent call last):
+  File "/home/envs/packages/virtualenv-15.1.0/virtualenv.py", line 2328, in <module>
+    main()
+  File "/home/envs/packages/virtualenv-15.1.0/virtualenv.py", line 713, in main
+    symlink=options.symlink)
+  File "/home/envs/packages/virtualenv-15.1.0/virtualenv.py", line 925, in create_environment
+    site_packages=site_packages, clear=clear, symlink=symlink))
+  File "/home/envs/packages/virtualenv-15.1.0/virtualenv.py", line 1370, in install_python
+    os.symlink(py_executable_base, full_pth)
+AttributeError: 'module' object has no attribute 'symlink'
+```
+
 ## Run Jupyter
 Before starting jupyter notebook, set a password first then you don't need to copy the token every time you login. Password for jupyter is `passwd4jupyter`.
 ```
