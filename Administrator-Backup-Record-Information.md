@@ -62,6 +62,14 @@ Traceback (most recent call last):
     os.symlink(py_executable_base, full_pth)
 AttributeError: 'module' object has no attribute 'symlink'
 ```
+Changing the version of virtualenv didn't solve this error.  
+While using the system Python2 does not raise this error.
+```
+venv@r2d2:~$ python /home/envs/packages/virtualenv-16.3.0/virtualenv.py /home/envs/VENV/PY2ENV
+New python executable in /home/envs/VENV/PY2ENV/bin/python
+Installing setuptools, pip, wheel...
+done.
+```
 
 ## Run Jupyter
 Before starting jupyter notebook, set a password first then you don't need to copy the token every time you login. Password for jupyter is `passwd4jupyter`.
