@@ -5,7 +5,8 @@
 ## New user **venv** on r2d2
 The virtual user **venv** is created for managing all virtual environments and its password is `passwd4venv`. The home directory for it is `/home/envs`. There are Python virtual environments installed inside it.
 
-When managing virtual environments, switch to user `venv` by `su venv`. The following shows the procedures:
+### Install a package for Python virtual environment
+When managing virtual environments, switch to user `venv` by `su venv`. The following shows the procedures to install a package:
 ```
 tao@r2d2:~$ su venv
 Password: 
