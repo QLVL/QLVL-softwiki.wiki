@@ -3,18 +3,30 @@
 * [Use existing Python to build virtual environment](#use-existing-Python-to-build-virtual-environment)
 
 ## New user **venv** on r2d2
-The virtual user **venv** is created for managing all virtual environments and its password is `passwd4venv`.
+The virtual user **venv** is created for managing all virtual environments and its password is `passwd4venv`. The home directory for it is `/home/envs`. There are Python virtual environments installed inside it.
+
+When managing virtual environments, switch to user `venv` by `su venv`. The following shows the procedures:
 ```
-tao@r2d2:~$ sudo useradd venv
-[sudo] password for tao: 
-tao@r2d2:~$ sudo passwd venv
-Enter new UNIX password: 
-Retype new UNIX password: 
-passwd: password updated successfully
-# Set home directory for it and add groups:
-tao@r2d2:~$ sudo usermod -d /home/envs -g users venv
+tao@r2d2:~$ su venv
+Password: 
+venv@r2d2:/home/tao$ cd
+venv@r2d2:~$ pwd
+/home/envs
+# pwd command shows where you are
+venv@r2d2:~$ source /home/envs/VENV/PYENV/
+bin/                include/            pip-selfcheck.json  share/
+CHANGES             lib/                PKG-INFO.rst        
+etc/                LICENSE             README.rst          
+venv@r2d2:~$ source /home/envs/VENV/PYENV/bin/activate
+(PYENV) venv@r2d2:~$ pip install jedi
+Requirement already satisfied: jedi in ./VENV/PYENV/lib/python3.6/site-packages (0.13.2)
+Requirement already satisfied: parso>=0.3.0 in ./VENV/PYENV/lib/python3.6/site-packages (from jedi) (0.3.3)
+(PYENV) venv@r2d2:~$ deactivate 
+venv@r2d2:~$ exit
+exit
+tao@r2d2:~$ 
 ```
-When managing virtual environments, switch to user `venv` by `su venv`.
+After installing what you want, remember to deactivate the virtual environment and switch back to yourself.
 
 ## Use existing Python to build virtual environment
 There is a compiled Python 3.6 in `/home/aardvark/tools/.local/python3/bin/python3.6` and also a system Python 3.2 in `/usr/bin/python` on r2d2. With an existing Python, one could easily build a Python virtual environment. ([Additional info](https://packaging.python.org/guides/installing-using-pip-and-virtualenv/))
