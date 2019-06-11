@@ -1,3 +1,5 @@
+## First Login
+Add public/private key pair
 ```
 ~/.ssh$ ssh ec2-user@35.180.131.159 -i ./qlvl-free.pem 
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -30,3 +32,13 @@ You can remove the following things in file `/root/authorized_keys`:
 ```
 no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please login as the user \"ubuntu\" rather than the user \"root\".';echo;sleep 10"
 ```
+
+## Basic Info
+`lscpu` gives basic info of cpu cores.  
+`/proc/cpuinfo` contains info of each cpu.  
+`free -m` gives basic status of memory.  
+`cat /proc/meminfo` gives more details.  
+`dmidecode -t memory` gives hardware info of memory. (need sudo)  
+`lsblk` gives basic info of hard disk and partitions.  
+`fdisk -l` gives more details of hard disk and partitions.  
+
