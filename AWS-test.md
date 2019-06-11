@@ -41,4 +41,4 @@ no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please l
 `dmidecode -t memory` gives hardware info of memory. (need sudo)  
 `lsblk` gives basic info of hard disk and partitions.  
 `fdisk -l` gives more details of hard disk and partitions.  
-
+`df -h` give info of each partition.  
