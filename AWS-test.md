@@ -34,7 +34,7 @@ no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please l
 ```
 
 ## Login with Password
-Update the `PasswordAuthentication` parameter in the `/etc/ssh/sshd_config` file：
+Update the `PasswordAuthentication` parameter in the `/etc/ssh/sshd_config` file (**be careful** not `/etc/ssh/ssh_config` file)：
 ```
 PasswordAuthentication yes
 ```
