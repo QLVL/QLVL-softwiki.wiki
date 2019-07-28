@@ -33,6 +33,19 @@ You can remove the following things in file `/root/authorized_keys`:
 no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please login as the user \"ubuntu\" rather than the user \"root\".';echo;sleep 10"
 ```
 
+## Login with Password
+Update the `PasswordAuthentication` parameter in the `/etc/ssh/sshd_config` file：
+```
+PasswordAuthentication yes
+```
+Restart ssh service:
+```
+# for Ubuntu
+sudo service ssh restart
+# for Amazon Linux, RHEL 5 and SUSE Linux
+sudo service ssh restart
+```
+
 ## Basic Info
 `lscpu` gives basic info of cpu cores.  
 `/proc/cpuinfo` contains info of each cpu.  
