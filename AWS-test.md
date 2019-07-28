@@ -59,7 +59,8 @@ sudo service ssh restart
 ## Format and mount an EBS volume on Linux
 Reference: [To format and mount an EBS volume on Linux](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html)
 
-* 1. Use the `lsblk` command to view your available disk devices and their mount points (if applicable) to help you determine the correct device name to use. The output of `lsblk` removes the `/dev/` prefix from full device paths.
+### Step 1
+Use the `lsblk` command to view your available disk devices and their mount points (if applicable) to help you determine the correct device name to use. The output of `lsblk` removes the `/dev/` prefix from full device paths.
 ```
 tao@ip-172-31-39-31:~$ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
@@ -73,7 +74,8 @@ nvme0n1     259:2    0  500G  0 disk
 nvme3n1     259:3    0    8G  0 disk 
 └─nvme3n1p1 259:4    0    8G  0 part /
 ```
-* 2. Determine whether there is a file system on the volume. Use the `file -s` command to get information about a device. If the output shows simply *data*, as in the following example output, there is no file system on the device and you must create one.
+### Step 2
+Determine whether there is a file system on the volume. Use the `file -s` command to get information about a device. If the output shows simply *data*, as in the following example output, there is no file system on the device and you must create one.
 ```
 tao@ip-172-31-39-31:~$ sudo file -s /dev/nvme2n1 
 /dev/nvme2n1: data
@@ -83,7 +85,8 @@ If the device has a file system, the command shows information about the file sy
 tao@ip-172-31-39-31:~$ sudo file -s /dev/nvme3n1
 /dev/nvme3n1: DOS/MBR boot sector
 ```
-* 3. (Conditional) **If you discovered that there is a file system on the device in the previous step, skip this step.** If you have an empty volume, use the mkfs -t command to create a file system on the volume.
+### Step 3
+(Conditional) **If you discovered that there is a file system on the device in the previous step, skip this step.** If you have an empty volume, use the mkfs -t command to create a file system on the volume.
 ```
 tao@ip-172-31-39-31:~$ sudo mkfs -t ext4 /dev/nvme2n1
 mke2fs 1.44.1 (24-Mar-2018)
@@ -99,7 +102,8 @@ Creating journal (65536 blocks): done
 Writing superblocks and filesystem accounting information: done   
 
 ```
-* 4. Use the `mkdir` command to create a mount point directory for the volume. The mount point is where the volume is located in the file system tree and where you read and write files to after you mount the volume. The following example creates a directory named /data.
+### Step 4
+Use the `mkdir` command to create a mount point directory for the volume. The mount point is where the volume is located in the file system tree and where you read and write files to after you mount the volume. The following example creates a directory named /data.
 ```
 tao@ip-172-31-39-31:~$ sudo mkdir /ssddir
 [sudo] password for tao: 
@@ -109,7 +113,8 @@ Use the following command to mount the volume at the directory you created in th
 tao@ip-172-31-39-31:~$ sudo mount /dev/nvme2n1 /ssddir
 ```
 Review the file permissions of your new volume mount to make sure that your users and applications can write to the volume. 
-* 5. The mount point is not automatically preserved after rebooting your instance. For Ubuntu 18.04 use the lsblk command. See [reference](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html#ebs-mount-after-reboot).
+### Step 5
+The mount point is not automatically preserved after rebooting your instance. For Ubuntu 18.04 use the lsblk command. See [reference](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html#ebs-mount-after-reboot).
 ```
 tao@ip-172-31-39-31:~$ sudo lsblk -o +UUID
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT                  UUID
